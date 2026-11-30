@@ -2,7 +2,7 @@
 
 #include <Components/Logger/Logger.h>
 
-namespace HTTP
+namespace Network::HTTP
 {
 
 void ConnectionSession::checkDeadline() {

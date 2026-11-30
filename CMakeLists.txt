@@ -1,15 +1,15 @@
-COMPONENTS_CONFIGURE_COMPONENT(Network "1.0.0"
+COMPONENTS_CONFIGURE_COMPONENT(Network "1.00.0016"
     ssl
 )
 option(COMPONENTS_SW_network_qi "" OFF)
 COMPONENTS_LINK_COMPONENT(Components-Network Encryption)
 COMPONENTS_LINK_COMPONENT(Components-Network Logger)
+COMPONENTS_LINK_COMPONENT(Components-Network ExtraClasses)
 if (COMPONENTS_IS_ENABLED_QT)
     target_compile_definitions(Components-Network PRIVATE COMPONENTS_IS_ENABLED_QT)
     target_link_libraries(Components-Network PRIVATE Qt5::Network)
 endif()
 if (COMPONENTS_SW_network_qi)
     target_compile_definitions(Components-Network PRIVATE COMPONENTS_SW_network_qi)
-    target_link_libraries(Components-Network PRIVATE boost_spirit)
 endif()
 COMPONENTS_ADD_COMPONENT_TEST(Network)

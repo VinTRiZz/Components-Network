@@ -8,9 +8,9 @@
 #include <map>
 #include <variant>
 
-#include "httptypes.hpp"
+#include "httpcommon.hpp"
 
-namespace HTTP
+namespace Network::HTTP
 {
 
 namespace beast = boost::beast;
